@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun, Sayang 🌸</title>
+<style>
+:root {
+ --bg:#210713;
+ --pink:#f5a5c1;
+ --cream:#fff5e9;
+ --muted:#d7aaba;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,#40152a 0,#210713 55%);
+ color:var(--cream);
+ font-family:Georgia,serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+button,input{font:inherit}
+button{
+ border:0;border-radius:30px;padding:12px 22px;
+ background:var(--pink);color:#351323;
+ cursor:pointer;transition:.25s;
+}
+button:hover{transform:translateY(-2px)}
+section{padding:75px 18px;position:relative}
+.eyebrow{
+ letter-spacing:3px;text-transform:uppercase;
+ color:var(--pink);font:11px Arial;
+}
+h1,h2,h3{font-weight:normal}
+h2{font-size:clamp(27px,5vw,40px)}
+.sub{color:var(--muted);font:14px Arial;line-height:1.7}
+#gate{
+ min-height:100vh;display:grid;
+ place-items:center;padding:20px;
+}
+.lock{
+ width:min(100%,310px);padding:28px 25px;
+ background:#35132380;border:1px solid #ffffff18;
+ border-radius:25px;
+}
+.dots{display:flex;justify-content:center;gap:12px;margin:22px}
+.dot{width:9px;height:9px;border:1px solid var(--pink);border-radius:50%}
+.dot.on{background:var(--pink)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{
+ width:48px;height:48px;padding:0;
+ background:#ffffff12;color:white;
+ border:1px solid #ffffff12;
+ justify-self:center;
+}
+.pad button.enter{background:#5aa7e9}
+#error{height:18px;color:#ff9aaf;font:12px Arial}
+#giftPage,#main{display:none}
+.gift{
+ font-size:90px;cursor:pointer;
+ display:inline-block;animation:bob 1.8s infinite;
+}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+.hero{
+ min-height:90vh;display:flex;
+ flex-direction:column;justify-content:center;align-items:center;
+}
+.hero h1{font-size:clamp(43px,9vw,82px);line-height:.98}
+.script{font-style:italic;color:var(--pink)}
+.cake{font-size:95px;margin:25px;cursor:pointer}
+.note{
+ background:#351323a8;border:1px solid #ffffff12;
+ border-radius:15px;padding:17px 22px;
+ max-width:480px;line-height:1.7;
+}
+.paper{
+ background:var(--cream);color:#533342;
+ text-align:left;border-radius:17px;padding:30px;
+ max-width:600px;margin:25px auto;line-height:1.9;
+}
+.bouquet{font-size:46px;letter-spacing:12px;margin:30px 0}
+.upload{font:13px Arial;color:var(--muted);margin:18px auto}
+input[type=file]{max-width:100%;color:var(--muted);font:12px Arial}
+.gallery{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:15px;max-width:750px;margin:25px auto;
+}
+.photo-card{
+ background:var(--cream);color:#543344;
+ padding:9px 9px 15px;border-radius:5px;
+ transform:rotate(-1deg);box-shadow:0 8px 25px #0004;
+}
+.photo-card:nth-child(even){transform:rotate(1.5deg)}
+.photo-card img{
+ width:100%;height:180px;object-fit:cover;display:block;
+}
+.photo-card p{font-style:italic;font-size:14px}
+.timeline{
+ max-width:650px;margin:35px auto;
+ text-align:left;position:relative;
+}
+.timeline:before{
+ content:"";position:absolute;left:50%;top:0;bottom:0;
+ width:1px;background:#d98eac;
+}
+.event{
+ width:46%;padding:18px;background:#351323;
+ border:1px solid #ffffff12;border-radius:15px;
+ margin:20px 0;position:relative;line-height:1.6;
+}
+.event:nth-child(even){margin-left:54%}
+.event small{color:var(--pink)}
+.player{
+ max-width:390px;margin:25px auto;background:#351323;
+ border:1px solid #ffffff15;padding:24px;border-radius:25px;
+}
+.disc{
+ width:100px;height:100px;border-radius:50%;
+ margin:5px auto 18px;
+ background:repeating-radial-gradient(circle,#171717 0 3px,#292027 4px 6px);
+ display:grid;place-items:center;
+ animation:spin 7s linear infinite;
+}
+.disc span{background:var(--pink);width:24px;height:24px;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+#reasons{display:none}
+.float{
+ position:fixed;top:-30px;z-index:0;
+ pointer-events:none;animation:fall linear forwards;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(300deg);opacity:0}
+}
+/* ANIMASI LEDAKAN BUNGA */
+.flower-explosion {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  font-size: 35px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: explode 2.5s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform:
+      translate(
+        calc(-50% + var(--x)),
+        calc(-50% + var(--y))
+      )
+      rotate(360deg) scale(1.5);
+    opacity: 0;
+  }
+}
+footer{padding:35px;color:#bd8199;font:12px Arial}
+@media(max-width:550px){
+ section{padding:55px 15px}
+ .paper{padding:22px}
+ .hero{min-height:80vh}
+}
+/* FOTO AWALNYA PUTIH */
+.photo-card img {
+    filter: brightness(0) invert(1);
+    transition: filter 1s ease, transform 0.5s ease;
+    cursor: pointer;
+}
+
+/* FOTO MUNCUL SETELAH DIKLIK */
+.photo-card img.aktif {
+    filter: none;
+    transform: scale(1.03);
+}
+.jar-container {
+  width: 180px;
+  margin: 35px auto 15px;
+  cursor: pointer;
+  transition: transform .3s ease;
+}
+
+.jar-container:hover {
+  transform: scale(1.05);
+}
+
+.jar-lid {
+  width: 105px;
+  height: 17px;
+  margin: auto;
+  background: #e99ab8;
+  border-radius: 8px 8px 4px 4px;
+  border: 2px solid #fff0f5;
+}
+
+.jar {
+  position: relative;
+  width: 155px;
+  height: 175px;
+  margin: auto;
+  overflow: hidden;
+  border: 3px solid rgba(255,255,255,.8);
+  border-radius: 25px 25px 35px 35px;
+  background: rgba(255,255,255,.22);
+  box-shadow: 0 8px 25px rgba(245,165,193,.3);
+}
+
+.letter {
+  position: absolute;
+  font-size: 35px;
+  animation: suratGoyang 2s ease-in-out infinite;
+}
+
+.l1 { left: 12px; top: 25px; }
+.l2 { left: 65px; top: 15px; animation-delay: .3s; }
+.l3 { left: 105px; top: 45px; animation-delay: .6s; }
+.l4 { left: 25px; top: 95px; animation-delay: .8s; }
+.l5 { left: 75px; top: 85px; animation-delay: .5s; }
+.l6 { left: 105px; top: 120px; animation-delay: 1s; }
+
+@keyframes suratGoyang {
+  0%, 100% {
+    transform: rotate(-12deg) translateY(0);
+  }
+  50% {
+    transform: rotate(12deg) translateY(-9px);
+  }
+}
+
+.jar-caption {
+  font-size: 13px;
+  color: #f5a5c1;
+  font-style: italic;
+}
+.note {
+    display: block;
+    width: fit-content;
+    max-width: 90%;
+    margin: 20px auto;
+    padding: 18px 22px;
+    text-align: center;
+    font-style: normal;
+    transform: none !important;
+    box-sizing: border-box;
+    line-height: 1.6;
+}
+.surat-text {
+  white-space: pre-line;
+  line-height: 1.8;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #f5a5c1;
+  margin-left: 3px;
+  animation: kedip 0.7s infinite;
+  vertical-align: middle;
+}
+
+@keyframes kedip {
+  50% { opacity: 0; }
+}
+/* VIDEO BACKGROUND SELURUH WEBSITE */
+#bgVideo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* LAPISAN GELAP AGAR TULISAN TERBACA */
+.video-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(33, 7, 19, 0.72);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* MEMASTIKAN KONTEN DI DEPAN VIDEO */
+#gate,
+#giftPage,
+#main {
+    position: relative;
+    z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND VIDEO -->
+<video id="bgVideo" autoplay muted loop playsinline>
+    <source src="bacground.mp4" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
+
+<!-- HALAMAN PASSWORD -->
+<div id="gate">
+ <div class="lock">
+  <div style="color:var(--pink);font-size:25px">✿</div>
+  <h2 style="font-size:25px">Untuk Kamu, Cintaku</h2>
+  <p class="sub">Masukkan kode rahasia kita 🌸</p>
+
+  <div class="dots" id="dots">
+   <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+   <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+  </div>
+
+  <div class="pad">
+   <button onclick="digit('1')">1</button>
+   <button onclick="digit('2')">2</button>
+   <button onclick="digit('3')">3</button>
+   <button onclick="digit('4')">4</button>
+   <button onclick="digit('5')">5</button>
+   <button onclick="digit('6')">6</button>
+   <button onclick="digit('7')">7</button>
+   <button onclick="digit('8')">8</button>
+   <button onclick="digit('9')">9</button>
+   <button onclick="clearPin()">×</button>
+   <button onclick="digit('0')">0</button>
+   <button class="enter" onclick="checkPin()">↵</button>
+  </div>
+  <p id="error"></p>
+ </div>
+</div>
+
+<!-- HADIAH -->
+<div id="giftPage">
+ <section style="min-height:100vh;display:grid;place-items:center">
+  <div>
+   <p class="script">Ada sesuatu yang spesial untukmu...</p>
+   <div class="gift" onclick="openGift()">🎁</div>
+   <p class="sub">Ketuk kotak hadiah untuk membukanya</p>
+  </div>
+ </section>
+</div>
+
+<!-- HALAMAN UTAMA -->
+<div id="main">
+
+ <section class="hero">
+  <div class="eyebrow">✿ Your special day ✿</div>
+  <h1>Happy<br><span class="script">Birthday</span><br>
+   <span id="recipient">Sayang</span>
+  </h1>
+  <div class="eyebrow">A DAY TO CELEBRATE YOU</div>
+  <p class="sub">Tap lilin untuk meniupnya! 🕯️
+    Semakin banyak ditap, semakin banyak bunga, seperti cintaku padamu 💗
+  </p>
+  <div class="cake" onclick="blowCandles()">🎂</div>
+  <div class="note">
+   <b>Happy Birthday!</b><br>
+   Semoga hari ini dipenuhi cinta, tawa, dan hal-hal baik. 💗
+  </div>
+  <p class="sub">↓ Scroll perlahan untuk melihat kejutanmu ↓</p>
+ </section>
+
+ <!-- SURAT -->
+ <section>
+  <div class="eyebrow">— A letter for you —</div>
+  <div class="paper">
+   <div style="text-align:center">💗 HAPPY BIRTHDAY SAYANG 💗</div>
+   <h3>Untuk kamu tersayang, 🌸</h3> 
+   <p class="surat-text" id="teksSurat"
+   data-text="Sayangku, selamat bertambah usia ya ❤️
+   Di usia kamu yang sekarang, aku berharap kamu selalu dikelilingi hal-hal baik, dipermudah setiap langkahnya, dan diberi kebahagiaan yang tiada habisnya.
+   Terima kasih sudah hadir di kehidupanku, sudah jadi orang yang selalu ada di saat senang maupun susah. Cara kamu tertawa, cara kamu peduli, bahkan hal-hal kecil tentang kamu itu selalu berhasil bikin hari-hariku jadi lebih baik.
+   Aku berharap di umur kamu yang baru ini, semua yang kamu impikan bisa tercapai,semua doa kamu dikabulkan, dan semua hal baik selalu menyertai kamu. Semoga kita bisa terus bersama-sama melewati hari-hari yang indah, saling mendukung, dan saling menyayangi.">
+</p>
+   <p style="text-align:right;font-style:italic">Dengan segenap cinta, ❤️</p>
+  </div>
+ </section>
+
+ <!-- BUKET BUNGA -->
+ <section>
+  <div class="eyebrow">— A little garden for you —</div>
+  <h2>Digital Bouquet</h2>
+  <p class="sub">Setiap bunga menyimpan pesan kecil untukmu.</p>
+  <div class="bouquet">🌷 🌻 🌹 🌼</div>
+  <div class="note" id="flowerMessage">
+   Semoga hidupmu selalu mekar dengan kebahagiaan.
+  </div>
+  <button onclick="flowerMessage()">Ambil satu pesan 🌷</button>
+ </section>
+
+ <!-- GALERI FOTO -->
+ <section>
+      <div class="eyebrow">— Our memories —</div>
+    <h2>Potongan Cerita Kita</h2>
+    <p class="sub">Setiap foto menyimpan kenangan indah kita 💗
+      ketuk untuk melihatnya lebih jelas 💗
+    </p>
+
+    <div class="gallery" id="gallery">
+
+      <div class="photo-card">
+        <img src="1..jfif" loading="lazy" alt="Awal dari Cerita Indah">
+        <p>Awal dari Cerita Indah 💗</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="2..jfif" loading="lazy" alt="Senyum Favoritku">
+        <p>Senyum Favoritku 💗</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="3..jfif" loading="lazy" alt="Tawa Tanpa Alasan">
+        <p>Tawa Tanpa Alasan 💗</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="5..jfif" loading="lazy" alt="Momen yang Ingin Diulang">
+        <p>Momen yang Ingin Diulang 💗</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="6..jfif" loading="lazy" alt="Tentang Kita">
+        <p>Tentang Kita 💗</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="7..jfif" loading="lazy" alt="Kebahagiaan Sederhana">
+        <p>Kebahagiaan Sederhana 💗</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="8..jfif" loading="lazy" alt="Potongan Kenangan">
+        <p>Potongan Kenangan 💗</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="9..jfif" loading="lazy" alt="To More Memories">
+        <p>To More Memories 💗</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="10..jfif" loading="lazy" alt="Cerita Kecil Kita">
+        <p>Cerita Kecil Kita 💗</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="11..jfif" loading="lazy" alt="Satu dari Banyak Kenangan">
+        <p>Satu dari Banyak Kenangan 💗</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="12..jfif" loading="lazy" alt="Momen bahagia">
+        <p>Momen bahagia 💗</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="13..jfif" loading="lazy" alt="My Favorite Person">
+        <p>My Favorite Person 💗</p>
+      </div>
+    </div>
+ </section>
+
+ <!-- TIMELINE -->
+ <section>
+  <div class="eyebrow">— Our story —</div>
+  <h2>Jurnal Perjalanan Kita</h2>
+  <p class="sub">Kisah kecil yang terus bertumbuh bersama waktu.</p>
+  <div class="timeline">
+   <div class="event">
+    <small>✦ TITIK AWAL</small>
+    <h3>Pertemuan Pertama</h3>
+    <p>Sebuah awal sederhana yang perlahan menjadi cerita berharga.</p>
+   </div>
+   <div class="event">
+    <small>♡ KENANGAN</small>
+    <h3>Momen Tak Terlupakan</h3>
+    <p>Banyak cerita, tawa, dan pelajaran yang kita simpan bersama.</p>
+   </div>
+   <div class="event">
+    <small>✿ HARI INI</small>
+    <h3>Hari Spesialmu</h3>
+    <p>Hari untuk merayakan dirimu dan semua hal baik yang menantimu.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- MUSIK -->
+ <section>
+  <div class="eyebrow">— A soundtrack for you —</div>
+  <h2>Our Little Playlist</h2>
+  <div class="player">
+   <div class="disc"><span></span></div>
+   <h3 id="songName">Lagu spesial untukmu</h3>
+<audio id="audio" loop preload="auto">
+ <source src="lope.mp3" type="audio/mpeg">
+</audio>
+ </section>
+
+ <!-- PESAN KECIL -->
+<section>
+  <div class="eyebrow">— From my heart to yours —</div>
+  <h2>Reasons I'm Grateful To Know You</h2>
+  <p class="sub">Ada beberapa hal kecil yang ingin kusampaikan.</p>
+
+  <div class="jar-container" onclick="showReason()">
+    <div class="jar-lid"></div>
+    <div class="jar">
+      <span class="letter l1">💌</span>
+      <span class="letter l2">💌</span>
+      <span class="letter l3">💌</span>
+      <span class="letter l4">💌</span>
+      <span class="letter l5">💌</span>
+      <span class="letter l6">💌</span>
+    </div>
+  </div>
+
+  <p class="jar-caption">Ketuk toples untuk membuka surat 💗</p>
+
+  <div class="paper" id="reasons">
+    <p id="reasonText" style="text-align:center;font-style:italic">
+      Terima kasih telah menjadi dirimu. ❤️
+    </p>
+  </div>
+</section>
+
+ <footer>❤️DIBUAT SEPENUH HATI KHUSUS UNTUKMU ❤️</footer>
+</div>
+
+<script>
+// GANTI PASSWORD DAN NAMA DI SINI
+const PIN_RAHASIA = "051812";
+const NAMA_PENERIMA = "Rina Dwi Ayunda";
+
+let pin = "";
+
+function renderDots(){
+ document.querySelectorAll(".dot").forEach((d,i)=>
+  d.classList.toggle("on",i<pin.length)
+ );
+}
+
+function digit(n){
+ if(pin.length<6){
+  pin+=n;
+  renderDots();
+ }
+ if(pin.length===6)setTimeout(checkPin,180);
+}
+
+function clearPin(){
+ pin="";
+ renderDots();
+ document.getElementById("error").textContent="";
+}
+
+async function checkPin(){
+ if(pin === PIN_RAHASIA){
+
+  const audio = document.getElementById("audio");
+
+  document.getElementById("gate").style.display = "none";
+  document.getElementById("giftPage").style.display = "block";
+
+  audio.volume = 1;
+
+  try {
+   await audio.play();
+   console.log("Musik berhasil diputar");
+  } catch(error) {
+   alert("Tekan tombol putar musik untuk memulai ❤️");
+  }
+
+ } else {
+  document.getElementById("error").textContent =
+  "Kode belum tepat, coba lagi ya 🌸";
+
+  setTimeout(clearPin,650);
+ }
+}
+
+function openGift(){
+
+ const gift = document.querySelector(".gift");
+
+ // Mencegah hadiah diklik berkali-kali
+ gift.onclick = null;
+ gift.style.animation = "none";
+ gift.textContent = "💝";
+
+ // Ledakan bunga
+ const flowers = ["🌸","🌷","🌹","🌺","💐","🌻","✨","💗"];
+
+ for(let i = 0; i < 70; i++){
+
+  const flower = document.createElement("span");
+
+  flower.className = "flower-explosion";
+
+  flower.textContent =
+   flowers[Math.floor(Math.random() * flowers.length)];
+
+  flower.style.setProperty(
+   "--x", (Math.random() - 0.5) * 100 + "vw"
+  );
+
+  flower.style.setProperty(
+   "--y", (Math.random() - 0.5) * 100 + "vh"
+  );
+
+  flower.style.animationDelay =
+   Math.random() * 0.5 + "s";
+
+  document.body.appendChild(flower);
+
+  setTimeout(() => flower.remove(), 3200);
+ }
+
+ // Buka halaman utama setelah animasi
+ setTimeout(() => {
+
+  document.getElementById("giftPage").style.display="none";
+
+  document.getElementById("main").style.display="block";
+
+  document.getElementById("recipient").textContent=NAMA_PENERIMA;
+
+  window.scrollTo(0,0);
+
+ }, 3000);
+}
+
+function blowCandles(){
+ document.querySelector(".cake").textContent="🎉";
+ confetti();
+}
+
+function confetti(){
+ for(let i=0;i<45;i++){
+  let e=document.createElement("span");
+  e.className="float";
+  e.textContent=["✦","🌸","💗","✨"][i%4];
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),7000);
+ }
+}
+
+const messages=[
+ "Kamu pantas mendapatkan semua hal baik.",
+ "Semoga langkahmu selalu dimudahkan.",
+ "Jangan lupa bahagia dan menyayangi dirimu.",
+ "Semoga doa-doamu menemukan jalannya.",
+ "Teruslah bersinar dengan caramu sendiri."
+];
+
+function flowerMessage(){
+ document.getElementById("flowerMessage").textContent=
+ "“"+messages[Math.floor(Math.random()*messages.length)]+"”";
+}
+
+const reasons=[
+ "Terima kasih untuk setiap cerita dan tawa yang dibagikan.",
+ "Aku bersyukur bisa mengenal pribadi sebaik dirimu.",
+ "Semoga kamu selalu menemukan alasan untuk bahagia.",
+ "Terima kasih sudah menjadi bagian dari cerita yang indah.",
+ "💗 AKU AKAN SELALU MENCINTAI DAN MENYAYANGIMU 💗"
+];
+
+let ri=0;
+
+function showReason(){
+ document.getElementById("reasons").style.display="block";
+ document.getElementById("reasonText").textContent=
+ "“"+reasons[ri++%reasons.length]+"”";
+}
+
+// UPLOAD FOTO
+document.getElementById("photos").addEventListener("change",function(){
+ const gallery=document.getElementById("gallery");
+ gallery.innerHTML="";
+
+ [...this.files].forEach((file,i)=>{
+  const url=URL.createObjectURL(file);
+  const card=document.createElement("div");
+  card.className="photo-card";
+
+  const img=document.createElement("img");
+  img.src=url;
+
+  const caption=document.createElement("p");
+  caption.textContent="Kenangan indah "+(i+1);
+
+  card.append(img,caption);
+  gallery.append(card);
+ });
+});
+
+// UPLOAD MUSIK
+document.getElementById("audioFile").addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ document.getElementById("audio").src=URL.createObjectURL(file);
+ document.getElementById("songName").textContent=file.name;
+ document.getElementById("audio").play().catch(()=>{});
+});
+
+// INPUT PASSWORD DARI KEYBOARD
+document.addEventListener("keydown",e=>{
+ if(document.getElementById("gate").style.display!=="none"&&/^\d$/.test(e.key))digit(e.key);
+ if(e.key==="Backspace")clearPin();
+ if(e.key==="Enter")checkPin();
+});
+
+// ANIMASI BUNGA
+setInterval(()=>{
+ if(document.getElementById("main").style.display==="block"&&Math.random()>.35){
+  let e=document.createElement("span");
+  e.className="float";
+  e.textContent=["✿","✦","🌸","·"][Math.floor(Math.random()*4)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=(7+Math.random()*5)+"s";
+  document.body.append(e);
+  setTimeout(()=>e.remove(),12000);
+ }
+},900);
+</script>
+<script>
+document.querySelectorAll('.foto').forEach(foto => {
+    foto.addEventListener('click', function() {
+        this.classList.toggle('aktif');
+    });
+});
+const teksSurat = document.getElementById("teksSurat");
+
+let sudahMulai = false;
+
+const observerSurat = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !sudahMulai) {
+      sudahMulai = true;
+      mulaiMengetik();
+    }
+  });
+}, {
+  threshold: 0.3
+});
+
+observerSurat.observe(teksSurat);
+
+function mulaiMengetik() {
+  const teks = teksSurat.dataset.text;
+  let i = 0;
+
+  const cursor = document.createElement("span");
+  cursor.className = "cursor";
+  teksSurat.appendChild(cursor);
+
+  function ketik() {
+    if (i < teks.length) {
+      cursor.before(document.createTextNode(teks[i]));
+      i++;
+      setTimeout(ketik, 55);
+    } else {
+      cursor.remove();
+    }
+  }
+
+  ketik();
+}
+document.querySelectorAll('.photo-card img').forEach(foto => {
+    foto.addEventListener('click', function() {
+        this.classList.toggle('aktif');
+    });
+});
+</script>
+</script>
+</body>
+</html>
